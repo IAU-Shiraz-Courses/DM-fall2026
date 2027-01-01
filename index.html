@@ -62,7 +62,7 @@
       };
     </script>
 
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body
     class="font-body bg-paper text-ink dark:bg-navy-950 dark:text-slate-100 antialiased transition-colors duration-300"
@@ -1029,7 +1029,7 @@
           aria-label="Material type"
         >
           <button
-            class="filter-btn is-active"
+            class="mat-tab is-active"
             data-mat-tab="homework"
             role="tab"
             aria-selected="true"
@@ -1039,7 +1039,7 @@
             <span class="tab-count">10 files</span>
           </button>
           <button
-            class="filter-btn"
+            class="mat-tab"
             data-mat-tab="project"
             role="tab"
             aria-selected="false"
@@ -1049,7 +1049,7 @@
             <span class="tab-count">3 files</span>
           </button>
           <button
-            class="filter-btn"
+            class="mat-tab"
             data-mat-tab="quiz"
             role="tab"
             aria-selected="false"
@@ -1273,7 +1273,8 @@
         <!-- ---------- Projects ---------- -->
         <div
           id="panel-project"
-          class="mat-panel hidden"
+          class="mat-panel"
+          hidden
           role="tabpanel"
           aria-label="Projects"
         >
@@ -1416,7 +1417,8 @@
         <!-- ---------- Quizzes ---------- -->
         <div
           id="panel-quiz"
-          class="mat-panel hidden"
+          class="mat-panel"
+          hidden
           role="tabpanel"
           aria-label="Quizzes"
         >
@@ -2106,6 +2108,6 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>

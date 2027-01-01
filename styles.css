@@ -358,7 +358,7 @@ html.dark .accordion-panel li {
 }
 
 /* ---------- Schedule filter buttons ---------- */
-.filter-btn {
+.filter-btn, .mat-tab {
   font-size: 0.8rem;
   font-weight: 500;
   padding: 0.4rem 0.9rem;
@@ -367,24 +367,24 @@ html.dark .accordion-panel li {
   color: #5B6675;
   transition: all 0.15s ease;
 }
-.filter-btn:hover {
+.filter-btn:hover, .mat-tab:hover {
   border-color: #16202C;
   color: #16202C;
 }
-.filter-btn.is-active {
+.filter-btn.is-active, .mat-tab.is-active {
   background: #16202C;
   border-color: #16202C;
   color: #F5F6F3;
 }
-html.dark .filter-btn {
+html.dark .filter-btn, html.dark .mat-tab {
   border-color: #28324A;
   color: #A9B2C3;
 }
-html.dark .filter-btn:hover {
+html.dark .filter-btn:hover, html.dark .mat-tab:hover {
   border-color: #7A889F;
   color: #F0F2F5;
 }
-html.dark .filter-btn.is-active {
+html.dark .filter-btn.is-active, html.dark .mat-tab.is-active {
   background: #F0B647;
   border-color: #F0B647;
   color: #0A101C;
@@ -603,6 +603,9 @@ html.dark .link-sub {
 .mat-panel {
   animation: panel-in 0.22s ease both;
 }
+.mat-panel[hidden] {
+  display: none !important;
+}
 @keyframes panel-in {
   from {
     opacity: 0;
@@ -697,45 +700,86 @@ html.dark .dl-files {
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.5rem 0.7rem;
+  padding: 0.55rem 0.7rem;
   border-radius: 0.5rem;
-  border: 1px solid #E3E5E0;
-  background: #F7F8F5;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  border: 1px solid rgba(67, 198, 176, 0.45);
+  background: rgba(67, 198, 176, 0.08);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    transform 0.15s ease;
 }
+/* circular "download" badge in front of every file link */
 .dl-file::before {
-  content: "↓";
-  font-size: 0.85rem;
-  line-height: 1;
-  color: #1E8B78;
+  content: "\2193";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: rgba(67, 198, 176, 0.22);
+  color: #146B5C;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 .dl-file:hover {
-  border-color: #43C6B0;
-  background: rgba(67, 198, 176, 0.08);
+  border-color: #2FA894;
+  background: rgba(67, 198, 176, 0.16);
+  transform: translateY(-1px);
+}
+.dl-file:hover::before {
+  background: #43C6B0;
+  color: #FFFFFF;
+  transform: translateY(2px);
+}
+.dl-file:focus-visible {
+  outline: 2px solid #43C6B0;
+  outline-offset: 2px;
 }
 html.dark .dl-file {
-  background: #0D1420;
-  border-color: #28324A;
+  background: rgba(67, 198, 176, 0.1);
+  border-color: rgba(127, 220, 206, 0.35);
 }
 html.dark .dl-file:hover {
   border-color: #7FDCCE;
-  background: rgba(67, 198, 176, 0.1);
+  background: rgba(67, 198, 176, 0.18);
 }
 html.dark .dl-file::before {
+  background: rgba(127, 220, 206, 0.22);
   color: #7FDCCE;
+}
+html.dark .dl-file:hover::before {
+  background: #7FDCCE;
+  color: #0A101C;
 }
 .dl-file-name {
   flex: 1;
-  font-size: 0.83rem;
-  font-weight: 500;
-  color: #16202C;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #146B5C;
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 107, 92, 0.35);
+  text-underline-offset: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.dl-file:hover .dl-file-name {
+  color: #0F5A4E;
+  text-decoration-color: currentColor;
 }
 html.dark .dl-file-name {
-  color: #E7EAF0;
+  color: #7FDCCE;
+  text-decoration-color: rgba(127, 220, 206, 0.35);
+}
+html.dark .dl-file:hover .dl-file-name {
+  color: #C7F3EB;
+  text-decoration-color: currentColor;
 }
 .dl-file-meta {
   font-size: 0.72rem;
+  font-weight: 500;
   color: #5B6675;
   white-space: nowrap;
 }

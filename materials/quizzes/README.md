@@ -1,7 +1,13 @@
 # ❓ Quizzes
 
-Reserved for short in-class quizzes and their answer keys, named
-`quiz-01.pdf`, `quiz-01-key.pdf`, and so on.
+Four in-class quizzes with answer keys (all in Persian):
 
-Not published yet. When a quiz is added here, link it from the **Quizzes**
-tab of the `#materials` section on the site and bump the file count.
+| Quiz | Chapter | Sheet | Answers |
+|------|---------|-------|---------|
+| 01 — Data & Measurements | 2 | `DM-Q1.pdf` | `DM-AQ1.pdf` |
+| 02 — OLAP & Data Cubes | 3 | `Q2-DM.pdf` | `DM-AQ2.pdf` |
+| 03 — KDD Case Study | 1–4 | `QS-DM-3.pdf` | `DM-AQ3.pdf` |
+| 04 — Feature Selection, SVM, Bayes, k-Means | 6–8 | `DM-Q4.pdf` | `DM-AQ4.pdf` |
+
+Linked from the **Quizzes** tab of the `#materials` section on the site, which
+serves them as `DM-Quiz-01.pdf`, `DM-Quiz-01-Answers.pdf`, and so on.

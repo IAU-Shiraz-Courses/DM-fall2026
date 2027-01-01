@@ -55,8 +55,8 @@ DM-fall2026/
 ├── script.js                   # Interactive UI components & logic
 ├── materials/                  # All downloadable course files
 │   ├── homework/               #   تمرین — HW01–HW05 (regular + advanced/solutions)
-│   ├── projects/               #   پروژه — term project files (reserved)
-│   └── quizzes/                #   کوییز — quiz files (reserved)
+│   ├── projects/               #   پروژه — F1/F2/F3 phase packages (ZIP)
+│   └── quizzes/                #   کوییز — Quiz 01–04 + answer keys
 ├── slides/
 │   └── DM Fall1405.html        # Session 0 presentation
 └── src/
@@ -66,8 +66,14 @@ DM-fall2026/
 ### 📥 Assignments & downloads
 
 The site's **Assignments & downloads** section (`#materials`) has three tabs —
-*Homeworks*, *Projects*, *Quizzes*. Homework sets are listed there with their
-chapter reference and download straight to the student's machine
-(`download` attribute on each link). Files live in `materials/<part>/`; see
-[`materials/README.md`](materials/README.md) for the naming convention and how
-to add new ones.
+*Homeworks*, *Projects*, *Quizzes*. Every link carries the `download`
+attribute, so a click saves the file instead of navigating to it.
+
+| Part | Contents | Files |
+|------|----------|-------|
+| Homeworks | HW01–HW05, each as question sheet + advanced set with solutions, tagged with its chapter | 10 PDFs |
+| Projects | Term project starter packages for phases 1, 2 and 3 (dataset + autograder + stubs) | 3 ZIPs |
+| Quizzes | Quiz 01–04 with the instructor's answer keys | 8 PDFs |
+
+See [`materials/README.md`](materials/README.md) for the naming convention and
+how to add new files.

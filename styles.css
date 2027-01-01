@@ -798,3 +798,29 @@ code {
 html.dark code {
   background: rgba(169, 178, 195, 0.12);
 }
+
+.dl-checklist {
+  list-style: none;
+  display: grid;
+  gap: 0.32rem;
+  margin-top: 0.85rem;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #5B6675;
+}
+.dl-checklist li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+.dl-checklist li::before {
+  content: "•";
+  position: absolute;
+  left: 0.2rem;
+  color: #43C6B0;
+}
+html.dark .dl-checklist {
+  color: #A9B2C3;
+}
+html.dark .dl-checklist li::before {
+  color: #7FDCCE;
+}

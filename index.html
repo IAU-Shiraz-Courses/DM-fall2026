@@ -1046,7 +1046,7 @@
             aria-controls="panel-project"
           >
             Projects
-            <span class="tab-count">0 files</span>
+            <span class="tab-count">3 files</span>
           </button>
           <button
             class="filter-btn"
@@ -1056,7 +1056,7 @@
             aria-controls="panel-quiz"
           >
             Quizzes
-            <span class="tab-count">0 files</span>
+            <span class="tab-count">8 files</span>
           </button>
         </div>
 
@@ -1277,16 +1277,139 @@
           role="tabpanel"
           aria-label="Projects"
         >
-          <div class="dl-empty">
-            <p class="dl-empty-title">Term project brief — coming soon</p>
-            <p class="dl-empty-text">
-              The project applies the full KDD pipeline to a real dataset: data
-              cleaning, pattern mining, modeling, and a written report. The brief
-              and the dataset list will be published here and on Quera.
-            </p>
-            <p class="text-xs text-muted dark:text-slate-500 mt-4">
-              Reserved folder: <code>materials/projects/</code>
-            </p>
+          <div class="grid md:grid-cols-2 gap-5">
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Phase 1</p>
+                  <h3 class="dl-title">
+                    Sales Data Analysis &amp; Purchase Patterns
+                  </h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 01–04</span>
+              </div>
+              <p class="dl-desc">
+                The full KDD pipeline on the <em>Online Retail</em> dataset, in
+                four missions: data understanding, cleaning &amp; transformation,
+                OLAP analysis, and frequent / sequential pattern mining.
+              </p>
+              <ul class="dl-checklist">
+                <li><code>autograder/</code> — conftest, helpers, reference outputs, 5 test modules</li>
+                <li><code>data/</code> — Online Retail.xlsx (the raw dataset)</li>
+                <li>
+                  <code>mission1–4</code> + <code>processed_dataset.py</code>
+                  stubs, pytest config, run_autograder.py
+                </li>
+                <li>Persian instructions and project narrative (PDF)</li>
+              </ul>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/projects/F1.zip"
+                    download="DM-Project-Phase-1.zip"
+                  >
+                    <span class="dl-file-name">Download Phase 1 package</span>
+                    <span class="dl-file-meta">ZIP · 27 MB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Phase 2</p>
+                  <h3 class="dl-title">
+                    Golden Customer — Classification
+                  </h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 06–08</span>
+              </div>
+              <p class="dl-desc">
+                RetailCo's "golden customer" operation: RFM feature engineering,
+                feature selection (filter vs. wrapper), base and advanced
+                classifiers, Bayesian networks, SVM, ensembles, and a first pass
+                of k-means clustering — nine stations in one starter package.
+              </p>
+              <ul class="dl-checklist">
+                <li>Nine station modules (<code>basic_classifiers</code>, <code>rule_based</code>, <code>svm_models</code>, <code>bayesian_network</code>, <code>linear_ensemble</code>, …)</li>
+                <li><code>autograder.py</code> — 100-point self-checker</li>
+                <li><code>data/</code> — Online_Retail.csv + derived RFM features</li>
+                <li>Phase 2 narrative and specification (DOCX)</li>
+              </ul>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/projects/F2.zip"
+                    download="DM-Project-Phase-2.zip"
+                  >
+                    <span class="dl-file-name">Download Phase 2 package</span>
+                    <span class="dl-file-meta">ZIP · 7.5 MB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Phase 3</p>
+                  <h3 class="dl-title">
+                    Clustering &amp; Outlier Detection
+                  </h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 09–10</span>
+              </div>
+              <p class="dl-desc">
+                Eight stations on the trust-and-security crisis at RetailCo:
+                probabilistic and advanced clustering, business-constrained
+                (COP) clustering, cluster validation, and statistical,
+                proximity, model-based and ensemble outlier detection — several
+                of them written from scratch.
+              </p>
+              <ul class="dl-checklist">
+                <li>8 station modules + shared <code>utils.py</code></li>
+                <li><code>autograder.py</code> — 100-point self-checker</li>
+                <li><code>data/</code> — Online_Retail.csv, RFM features, business_constraints.json</li>
+                <li>Phase 3 narrative and specification (DOCX)</li>
+              </ul>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/projects/F3.zip"
+                    download="DM-Project-Phase-3.zip"
+                  >
+                    <span class="dl-file-name">Download Phase 3 package</span>
+                    <span class="dl-file-meta">ZIP · 7.4 MB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <div class="dl-note">
+              <p class="font-medium text-ink dark:text-slate-200">
+                Every phase grades itself
+              </p>
+              <p class="text-sm text-muted dark:text-slate-400 mt-1">
+                Unzip a package, install its requirements, then run the
+                autograder — <code>python run_autograder.py</code> for Phase 1 or
+                <code>python autograder.py</code> for Phases 2 and 3. The
+                <code>autograder/</code>, <code>utils.py</code> and
+                <code>data/</code> files are read-only; only the station /
+                mission files need to be completed.
+              </p>
+              <a
+                href="https://github.com/IAU-Shiraz-Courses/DM-fall2026/tree/main/materials/projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="res-link font-medium inline-block mt-3"
+                >Browse the project folder on GitHub
+                <span class="ext-note">↗</span></a
+              >
+            </div>
           </div>
         </div>
 
@@ -1297,18 +1420,172 @@
           role="tabpanel"
           aria-label="Quizzes"
         >
-          <div class="dl-empty">
-            <p class="dl-empty-title">No quizzes published yet</p>
-            <p class="dl-empty-text">
-              Short in-class quizzes will appear here as the term goes on, each
-              with its chapter reference.
-            </p>
-            <p class="text-xs text-muted dark:text-slate-500 mt-4">
-              Reserved folder: <code>materials/quizzes/</code>
-            </p>
+          <div class="grid md:grid-cols-2 gap-5">
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Quiz 01</p>
+                  <h3 class="dl-title">Data &amp; Measurements</h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 02</span>
+              </div>
+              <p class="dl-desc">
+                Identifying attribute types, suitable encoding, mean vs. median
+                with an outlier, Minkowski distance, and data-integration
+                conflicts.
+              </p>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/DM-Q1.pdf"
+                    download="DM-Quiz-01.pdf"
+                  >
+                    <span class="dl-file-name">Quiz sheet</span>
+                    <span class="dl-file-meta">PDF · 2 pages · 158 KB</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/DM-AQ1.pdf"
+                    download="DM-Quiz-01-Answers.pdf"
+                  >
+                    <span class="dl-file-name">Answer key</span>
+                    <span class="dl-file-meta">PDF · 2 pages · 149 KB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Quiz 02</p>
+                  <h3 class="dl-title">OLAP &amp; Data Cubes</h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 03</span>
+              </div>
+              <p class="dl-desc">
+                A sales data cube over time / product / location: roll-up vs.
+                drill-down, slicing and dicing, and what a measure actually is.
+              </p>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/Q2-DM.pdf"
+                    download="DM-Quiz-02.pdf"
+                  >
+                    <span class="dl-file-name">Quiz sheet</span>
+                    <span class="dl-file-meta">PDF · 2 pages · 335 KB</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/DM-AQ2.pdf"
+                    download="DM-Quiz-02-Answers.pdf"
+                  >
+                    <span class="dl-file-name">Answer key</span>
+                    <span class="dl-file-meta">PDF · 3 pages · 4.3 MB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Quiz 03</p>
+                  <h3 class="dl-title">KDD Case Study — Smart Hospital</h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 01–04</span>
+              </div>
+              <p class="dl-desc">
+                Diagnosing where a KDD pipeline went wrong: censoring outliers,
+                rules with high confidence but no causal value, and a target
+                label that leaks the answer.
+              </p>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/QS-DM-3.pdf"
+                    download="DM-Quiz-03.pdf"
+                  >
+                    <span class="dl-file-name">Quiz sheet</span>
+                    <span class="dl-file-meta">PDF · 2 pages · 336 KB</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/DM-AQ3.pdf"
+                    download="DM-Quiz-03-Answers.pdf"
+                  >
+                    <span class="dl-file-name">Answer key</span>
+                    <span class="dl-file-meta">PDF · 8 pages · 455 KB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-head">
+                <div>
+                  <p class="dl-kicker">Quiz 04</p>
+                  <h3 class="dl-title">Feature Selection, SVM, Bayes &amp; k-Means</h3>
+                </div>
+                <span class="tag-chip tag-hw">Ch. 06–08</span>
+              </div>
+              <p class="dl-desc">
+                Filter vs. wrapper feature selection, margin and support vectors
+                in SVM, CPTs in a Bayesian network, and one k-means iteration by
+                hand.
+              </p>
+              <ul class="dl-files">
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/DM-Q4.pdf"
+                    download="DM-Quiz-04.pdf"
+                  >
+                    <span class="dl-file-name">Quiz sheet</span>
+                    <span class="dl-file-meta">PDF · 2 pages · 324 KB</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dl-file"
+                    href="./materials/quizzes/DM-AQ4.pdf"
+                    download="DM-Quiz-04-Answers.pdf"
+                  >
+                    <span class="dl-file-name">Answer key</span>
+                    <span class="dl-file-meta">PDF · 2 pages · 424 KB</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+
+            <div class="dl-note">
+              <p class="font-medium text-ink dark:text-slate-200">
+                Answer keys included
+              </p>
+              <p class="text-sm text-muted dark:text-slate-400 mt-1">
+                Each quiz ships with the instructor's worked answers, so you can
+                check yourself right after the in-class quiz. Quizzes are graded
+                in class / on Quera — these files are for practice.
+              </p>
+              <p class="text-xs text-muted dark:text-slate-500 mt-3">
+                All sheets are in Persian. Source files live in
+                <code>materials/quizzes/</code>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
+
 
       <!-- ============ RESOURCES ============ -->
       <section

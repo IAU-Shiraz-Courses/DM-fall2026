@@ -112,7 +112,9 @@
   /* ============================================================
      4. SCHEDULE FILTER
   ============================================================ */
-  const filterBtns = document.querySelectorAll(".filter-btn");
+  // scoped on purpose: the assignment tabs used to share the .filter-btn class,
+  // which made this handler wipe the schedule table whenever a tab was clicked
+  const filterBtns = document.querySelectorAll("#filter-group .filter-btn");
   const rows = document.querySelectorAll("#schedule-table tbody tr");
   const emptyState = document.getElementById("empty-state");
 
@@ -124,6 +126,7 @@
       btn.classList.add("is-active");
 
       const filter = btn.getAttribute("data-filter");
+      if (!filter) return;
       let visibleCount = 0;
 
       rows.forEach(function (row) {
@@ -161,7 +164,12 @@
 
   function initGraph() {
     if (!canvas) return;
-    ctx = canvas.getContext("2d");
+    try {
+      ctx = canvas.getContext("2d");
+    } catch (e) {
+      ctx = null;
+    }
+    if (!ctx) return; // canvas unavailable — the rest of the page must still work
     resizeCanvas();
 
     const count = canvas.clientWidth < 420 ? 14 : 22;
@@ -179,7 +187,7 @@
   }
 
   function resizeCanvas() {
-    if (!canvas) return;
+    if (!canvas || !ctx) return;
     dpr = window.devicePixelRatio || 1;
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -240,15 +248,20 @@
   }
 
   if (canvas) {
-    initGraph();
-    drawGraph();
-    if (!reduceMotion) {
-      animId = requestAnimationFrame(stepGraph);
-    }
-    window.addEventListener("resize", function () {
-      resizeCanvas();
+    // wrapped so a canvas failure can never take down the tabs/filters below
+    try {
+      initGraph();
       drawGraph();
-    });
+      if (!reduceMotion) {
+        animId = requestAnimationFrame(stepGraph);
+      }
+      window.addEventListener("resize", function () {
+        resizeCanvas();
+        drawGraph();
+      });
+    } catch (e) {
+      /* decorative only — fail silently */
+    }
   }
 
   /* ============================================================
@@ -259,7 +272,9 @@
 
   function showMaterialPanel(name) {
     matPanels.forEach(function (panel) {
-      panel.classList.toggle("hidden", panel.id !== "panel-" + name);
+      // the hidden *attribute* (not a utility class) so Tailwind's display
+      // utilities can never win the cascade over it
+      panel.hidden = panel.id !== "panel-" + name;
     });
     matTabs.forEach(function (tab) {
       const active = tab.getAttribute("data-mat-tab") === name;
@@ -274,13 +289,17 @@
     });
   });
 
-  /* deep-link support: #materials shows the section; ?tab=quiz or
+  /* deep-link support: #materials opens the section, #materials/project or
      #materials/quiz opens a specific part */
   if (matTabs.length) {
     const hash = (window.location.hash || "").replace("#", "");
     const parts = hash.split("/");
-    if (parts[0] === "materials" && parts[1]) {
-      showMaterialPanel(parts[1]);
+    if (parts[0] === "materials") {
+      if (parts[1]) showMaterialPanel(parts[1]);
+      const section = document.getElementById("materials");
+      if (section && parts[1]) {
+        section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
     }
   }
 

@@ -18,14 +18,22 @@ This repository contains the source code for the official course website. The pl
 
 ## 🗺️ Course Topics
 
-The course covers the end-to-end **Knowledge Discovery in Databases (KDD)** pipeline:
+The syllabus is organised as **ten chapters** (the twelve-chapter structure of
+*DMCT*, with the classification and clustering halves each split into a basic
+and an advanced chapter). All ten were taught this term:
 
-1. **Introduction & KDD Overview** — Foundations of data mining and pattern discovery.
-2. **Data Preprocessing & Cleaning** — Feature scaling, handling missing values, and data reduction.
-3. **Frequent Pattern Mining** — Association rule mining (Apriori, FP-Growth).
-4. **Classification & Machine Learning** — Decision trees, Naive Bayes, KNN, and evaluation metrics.
-5. **Clustering** — Partitioning methods (K-Means), hierarchical clustering, and DBSCAN.
-6. **Advanced Topics & Outlier Detection** — Anomaly detection algorithms and modern applications.
+| # | Chapter | Focus |
+|---|---------|-------|
+| 1 | Introduction | KDD process, data mining tasks, data types, challenges |
+| 2 | Data, measurements, and data preprocessing | Attribute types, similarity measures, cleaning, reduction (PCA), normalization |
+| 3 | Data warehousing and online analytical processing | Warehouse architecture, star/snowflake schemas, OLAP operations |
+| 4 | Pattern mining: basic concepts and methods | Frequent itemsets, Apriori, FP-Growth, association rules |
+| 5 | Pattern mining: advanced methods | Sequential and graph patterns, subspace mining, interestingness |
+| 6 | Classification: basic concepts and methods | Decision trees, Naive Bayes, k-NN, evaluation metrics |
+| 7 | Classification: advanced methods | Bayesian networks, SVM, ensembles, class imbalance |
+| 8 | Cluster analysis: basic concepts and methods | k-means, k-medoids, hierarchical, DBSCAN, cluster validity |
+| 9 | Cluster analysis: advanced methods | EM / mixture models, semi-supervised clustering, subspace & biclustering |
+| 10 | Deep learning | Perceptron, backpropagation, autograd, CNNs, RNNs, autoencoders |
 
 ---
 
@@ -45,8 +53,27 @@ DM-fall2026/
 ├── index.html                  # Main course landing page
 ├── styles.css                  # Custom styles and Tailwind integrations
 ├── script.js                   # Interactive UI components & logic
+├── materials/                  # All downloadable course files
+│   ├── homework/               #   تمرین — HW01–HW05 (regular + advanced/solutions)
+│   ├── projects/               #   پروژه — F1/F2/F3 phase packages (ZIP)
+│   └── quizzes/                #   کوییز — Quiz 01–04 + answer keys
 ├── slides/
 │   └── DM Fall1405.html        # Session 0 presentation
 └── src/
     └── images/                 # Instructor & Teaching Assistants profiles
 ```
+
+### 📥 Assignments & downloads
+
+The site's **Assignments & downloads** section (`#materials`) has three tabs —
+*Homeworks*, *Projects*, *Quizzes*. Every link carries the `download`
+attribute, so a click saves the file instead of navigating to it.
+
+| Part | Contents | Files |
+|------|----------|-------|
+| Homeworks | HW01–HW05, each as question sheet + advanced set with solutions, tagged with its chapter | 10 PDFs |
+| Projects | Term project starter packages for phases 1, 2 and 3 (dataset + autograder + stubs) | 3 ZIPs |
+| Quizzes | Quiz 01–04 with the instructor's answer keys | 8 PDFs |
+
+See [`materials/README.md`](materials/README.md) for the naming convention and
+how to add new files.

@@ -252,7 +252,40 @@
   }
 
   /* ============================================================
-     6. External link placeholders: gentle no-op guard
+     6. ASSIGNMENT MATERIALS TABS (homeworks / projects / quizzes)
+  ============================================================ */
+  const matTabs = document.querySelectorAll("[data-mat-tab]");
+  const matPanels = document.querySelectorAll(".mat-panel");
+
+  function showMaterialPanel(name) {
+    matPanels.forEach(function (panel) {
+      panel.classList.toggle("hidden", panel.id !== "panel-" + name);
+    });
+    matTabs.forEach(function (tab) {
+      const active = tab.getAttribute("data-mat-tab") === name;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  matTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      showMaterialPanel(tab.getAttribute("data-mat-tab"));
+    });
+  });
+
+  /* deep-link support: #materials shows the section; ?tab=quiz or
+     #materials/quiz opens a specific part */
+  if (matTabs.length) {
+    const hash = (window.location.hash || "").replace("#", "");
+    const parts = hash.split("/");
+    if (parts[0] === "materials" && parts[1]) {
+      showMaterialPanel(parts[1]);
+    }
+  }
+
+  /* ============================================================
+     7. External link placeholders: gentle no-op guard
      (Prevents "#" placeholder hrefs from jumping to top abruptly
      when the site is previewed before real links are added.)
   ============================================================ */

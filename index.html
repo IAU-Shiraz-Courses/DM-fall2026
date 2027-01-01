@@ -175,6 +175,7 @@
             <a href="#course-info" class="nav-link">Course Info</a>
             <a href="#syllabus" class="nav-link">Syllabus</a>
             <a href="#schedule" class="nav-link">Schedule</a>
+            <a href="#materials" class="nav-link">Assignments</a>
             <a href="#resources" class="nav-link">Resources</a>
             <a href="#staff" class="nav-link">Staff</a>
             <a href="#links" class="nav-link">Links</a>
@@ -308,6 +309,7 @@
           <a href="#course-info" class="mobile-nav-link">Course Info</a>
           <a href="#syllabus" class="mobile-nav-link">Syllabus</a>
           <a href="#schedule" class="mobile-nav-link">Schedule</a>
+          <a href="#materials" class="mobile-nav-link">Assignments</a>
           <a href="#resources" class="mobile-nav-link">Resources</a>
           <a href="#staff" class="mobile-nav-link">Staff</a>
           <a href="#links" class="mobile-nav-link">Links</a>
@@ -483,11 +485,11 @@
               class="mt-4 text-[15px] leading-relaxed text-ink/80 dark:text-slate-300 max-w-[56ch]"
             >
               Data Mining introduces the concepts, algorithms, and tools used to
-              extract patterns and knowledge from large datasets. The course
-              follows the standard Knowledge Discovery in Databases (KDD)
-              process — from data cleaning and warehousing through pattern
-              mining, classification, and clustering — and closes with a look at
-              outlier detection and current research directions.
+              extract patterns and knowledge from large datasets. Over ten
+              chapters the course follows the standard Knowledge Discovery in
+              Databases (KDD) process — from data measurements, preprocessing
+              and warehousing, through basic and advanced pattern mining,
+              classification, and clustering — and closes with deep learning.
             </p>
             <p
               class="mt-4 text-[15px] leading-relaxed text-ink/80 dark:text-slate-300 max-w-[56ch]"
@@ -511,9 +513,9 @@
                 </p>
               </div>
               <div>
-                <p class="text-2xl font-display font-semibold">7</p>
+                <p class="text-2xl font-display font-semibold">10</p>
                 <p class="text-xs text-muted dark:text-slate-400 mt-0.5">
-                  Core modules
+                  Chapters taught
                 </p>
               </div>
               <div>
@@ -569,9 +571,13 @@
             <p
               class="mt-2 text-[15px] text-muted dark:text-slate-400 max-w-[60ch]"
             >
-              Seven modules, taught in order, each building on the last.
+              Ten chapters, taught in order, following the structure of
+              <em>Data Mining: Concepts and Techniques</em>.
             </p>
           </div>
+          <span class="text-xs uppercase tracking-wide text-muted dark:text-slate-400"
+            >10 chapters</span
+          >
         </div>
 
         <div
@@ -581,9 +587,7 @@
           <div class="accordion-item">
             <button class="accordion-trigger" aria-expanded="true">
               <span class="accordion-number">01</span>
-              <span class="accordion-heading"
-                >Introduction to KDD &amp; Data Mining</span
-              >
+              <span class="accordion-heading">Introduction</span>
               <svg
                 class="accordion-chevron"
                 viewBox="0 0 24 24"
@@ -604,6 +608,7 @@
                 <li>KDD process overview</li>
                 <li>Data mining tasks: descriptive vs. predictive</li>
                 <li>Types of data: structured, semi-structured, streams</li>
+                <li>Major issues and challenges in data mining</li>
               </ul>
             </div>
           </div>
@@ -612,7 +617,7 @@
             <button class="accordion-trigger" aria-expanded="false">
               <span class="accordion-number">02</span>
               <span class="accordion-heading"
-                >Data Preprocessing &amp; Cleaning</span
+                >Data, Measurements, and Data Preprocessing</span
               >
               <svg
                 class="accordion-chevron"
@@ -626,13 +631,24 @@
             </button>
             <div class="accordion-panel">
               <p>
-                Real datasets are messy. This module covers making them usable
-                before any modeling happens.
+                What a dataset actually is — attributes, measurements and their
+                scales — and how to make messy real-world data usable before any
+                modeling happens.
               </p>
               <ul>
-                <li>Missing values, noise, and outliers at the input stage</li>
-                <li>Normalization, discretization, and encoding</li>
-                <li>Feature selection and dimensionality reduction</li>
+                <li>
+                  Attribute types: nominal, ordinal, numeric (discrete &amp;
+                  continuous)
+                </li>
+                <li>
+                  Similarity &amp; dissimilarity: Euclidean, cosine, Jaccard,
+                  one-hot encoding
+                </li>
+                <li>Data quality: missing values, noise, and outliers</li>
+                <li>
+                  Cleaning, integration, reduction (PCA), normalization and
+                  discretization
+                </li>
               </ul>
             </div>
           </div>
@@ -640,7 +656,9 @@
           <div class="accordion-item">
             <button class="accordion-trigger" aria-expanded="false">
               <span class="accordion-number">03</span>
-              <span class="accordion-heading">Data Warehousing &amp; OLAP</span>
+              <span class="accordion-heading"
+                >Data Warehousing and Online Analytical Processing</span
+              >
               <svg
                 class="accordion-chevron"
                 viewBox="0 0 24 24"
@@ -657,9 +675,10 @@
                 query it along multiple dimensions.
               </p>
               <ul>
-                <li>Star and snowflake schemas</li>
-                <li>OLAP operations: roll-up, drill-down, slice, dice</li>
-                <li>ETL basics</li>
+                <li>Data warehouse architecture and ETL basics</li>
+                <li>Star, snowflake, and fact-constellation schemas</li>
+                <li>Data cubes and OLAP operations: roll-up, drill-down, slice, dice, pivot</li>
+                <li>OLAP vs. OLTP, and attribute-oriented induction</li>
               </ul>
             </div>
           </div>
@@ -668,7 +687,7 @@
             <button class="accordion-trigger" aria-expanded="false">
               <span class="accordion-number">04</span>
               <span class="accordion-heading"
-                >Mining Frequent Patterns &amp; Association Rules</span
+                >Pattern Mining: Basic Concepts and Methods</span
               >
               <svg
                 class="accordion-chevron"
@@ -686,9 +705,10 @@
                 co-occurrences into rules.
               </p>
               <ul>
-                <li>Apriori algorithm and candidate generation</li>
+                <li>Frequent itemsets, support, confidence, and lift</li>
+                <li>Apriori: the downward-closure property and pruning</li>
                 <li>FP-Growth and FP-trees</li>
-                <li>Support, confidence, and lift</li>
+                <li>Closed patterns, association rules, and constraint-based mining</li>
               </ul>
             </div>
           </div>
@@ -696,7 +716,9 @@
           <div class="accordion-item">
             <button class="accordion-trigger" aria-expanded="false">
               <span class="accordion-number">05</span>
-              <span class="accordion-heading">Classification</span>
+              <span class="accordion-heading"
+                >Pattern Mining: Advanced Methods</span
+              >
               <svg
                 class="accordion-chevron"
                 viewBox="0 0 24 24"
@@ -709,13 +731,15 @@
             </button>
             <div class="accordion-panel">
               <p>
-                Predicting a label for new records based on labeled examples.
+                Mining structured patterns beyond baskets — sequences, graphs,
+                and high-dimensional subspaces — and judging which patterns are
+                actually interesting.
               </p>
               <ul>
-                <li>Decision trees (ID3, C4.5, CART)</li>
-                <li>Naive Bayes classifiers</li>
-                <li>K-Nearest Neighbors and Support Vector Machines</li>
-                <li>Evaluation: precision, recall, ROC/AUC</li>
+                <li>Sequential pattern mining: GSP and PrefixSpan</li>
+                <li>Subgraph patterns and gSpan</li>
+                <li>Mining high-dimensional and subspace patterns</li>
+                <li>Interestingness measures and pattern evaluation</li>
               </ul>
             </div>
           </div>
@@ -723,7 +747,72 @@
           <div class="accordion-item">
             <button class="accordion-trigger" aria-expanded="false">
               <span class="accordion-number">06</span>
-              <span class="accordion-heading">Cluster Analysis</span>
+              <span class="accordion-heading"
+                >Classification: Basic Concepts and Methods</span
+              >
+              <svg
+                class="accordion-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <p>
+                Predicting a label for new records based on labeled examples,
+                and measuring honestly how well the prediction holds up.
+              </p>
+              <ul>
+                <li>Decision tree induction (ID3, C4.5, CART)</li>
+                <li>Naive Bayes and rule-based classifiers</li>
+                <li>Nearest-neighbor classification</li>
+                <li>
+                  Evaluation: holdout, cross-validation, precision/recall,
+                  ROC/AUC, underfitting vs. overfitting
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span class="accordion-number">07</span>
+              <span class="accordion-heading"
+                >Classification: Advanced Methods</span
+              >
+              <svg
+                class="accordion-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <p>
+                Stronger classifiers for harder problems — probabilistic
+                graphical models, kernels, and ensembles.
+              </p>
+              <ul>
+                <li>Bayesian belief networks</li>
+                <li>Support vector machines and kernel methods</li>
+                <li>Ensembles: bagging, boosting, random forests</li>
+                <li>Handling class imbalance, active and transfer learning</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span class="accordion-number">08</span>
+              <span class="accordion-heading"
+                >Cluster Analysis: Basic Concepts and Methods</span
+              >
               <svg
                 class="accordion-chevron"
                 viewBox="0 0 24 24"
@@ -740,18 +829,19 @@
                 groups actually make sense.
               </p>
               <ul>
-                <li>K-Means and K-Medoids</li>
+                <li>Partitioning: k-means and k-medoids</li>
                 <li>Hierarchical clustering (agglomerative &amp; divisive)</li>
-                <li>DBSCAN and density-based methods</li>
+                <li>Density-based clustering and DBSCAN</li>
+                <li>Cluster validity: SSE, silhouette, cohesion &amp; separation</li>
               </ul>
             </div>
           </div>
 
           <div class="accordion-item">
             <button class="accordion-trigger" aria-expanded="false">
-              <span class="accordion-number">07</span>
+              <span class="accordion-number">09</span>
               <span class="accordion-heading"
-                >Outlier Detection &amp; Advanced Topics</span
+                >Cluster Analysis: Advanced Methods</span
               >
               <svg
                 class="accordion-chevron"
@@ -765,16 +855,43 @@
             </button>
             <div class="accordion-panel">
               <p>
-                Closing the course with anomaly detection and a survey of where
-                the field is heading.
+                Clustering when the data is high-dimensional, correlated, a
+                stream, or only partly labeled.
               </p>
               <ul>
-                <li>
-                  Statistical, distance-based, and density-based outlier
-                  detection
-                </li>
-                <li>Mining data streams and text</li>
-                <li>A brief look at graph mining and recommender systems</li>
+                <li>Probabilistic model-based clustering (EM, Gaussian mixtures)</li>
+                <li>Semi-supervised clustering: constraints, must-link/cannot-link, metric learning (MMC)</li>
+                <li>Clustering high-dimensional data: subspace clustering, biclustering, PCA/NMF</li>
+                <li>Spectral, correlation, and stream clustering (BIRCH, Chameleon)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span class="accordion-number">10</span>
+              <span class="accordion-heading">Deep Learning</span>
+              <svg
+                class="accordion-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <p>
+                Closing the course with the representation-learning view: how
+                neural networks are built, trained, and used inside data mining
+                pipelines.
+              </p>
+              <ul>
+                <li>From the perceptron to multi-layer networks and backpropagation</li>
+                <li>Autograd: building a scalar tensor engine from scratch</li>
+                <li>CNNs, RNNs, autoencoders and embeddings</li>
+                <li>Regularization, dropout, and deep models in practice</li>
               </ul>
             </div>
           </div>
@@ -884,6 +1001,313 @@
         >
           No rows match this filter.
         </p>
+      </section>
+
+      <!-- ============ ASSIGNMENTS & DOWNLOADS ============ -->
+      <section
+        id="materials"
+        class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-hairline dark:border-navy-700"
+      >
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-6">
+          <div>
+            <h2 class="section-title">Assignments &amp; downloads</h2>
+            <p
+              class="mt-2 text-[15px] text-muted dark:text-slate-400 max-w-[62ch]"
+            >
+              Everything handed out during the term lives in one place, split
+              into three parts: <strong>homeworks</strong>,
+              <strong>projects</strong>, and <strong>quizzes</strong>. Click any
+              file to download it.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-wrap gap-2 mb-8"
+          id="materials-tabs"
+          role="tablist"
+          aria-label="Material type"
+        >
+          <button
+            class="filter-btn is-active"
+            data-mat-tab="homework"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-homework"
+          >
+            Homeworks
+            <span class="tab-count">10 files</span>
+          </button>
+          <button
+            class="filter-btn"
+            data-mat-tab="project"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-project"
+          >
+            Projects
+            <span class="tab-count">0 files</span>
+          </button>
+          <button
+            class="filter-btn"
+            data-mat-tab="quiz"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-quiz"
+          >
+            Quizzes
+            <span class="tab-count">0 files</span>
+          </button>
+        </div>
+
+        <!-- ---------- Homeworks ---------- -->
+        <div
+          id="panel-homework"
+          class="mat-panel grid md:grid-cols-2 gap-5"
+          role="tabpanel"
+          aria-label="Homeworks"
+        >
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <p class="dl-kicker">Homework 01</p>
+                <h3 class="dl-title">Data &amp; Measurements</h3>
+              </div>
+              <span class="tag-chip tag-hw">Ch. 02</span>
+            </div>
+            <p class="dl-desc">
+              Nominal, ordinal and numeric attributes, similarity measures, and
+              why arbitrary integer codes break one-hot encoding and k-NN.
+            </p>
+            <ul class="dl-files">
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW01-Data-and-Measurements.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Question set</span>
+                  <span class="dl-file-meta">PDF · 6 pages · 180 KB</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW01-Data-and-Measurements-Advanced-Solutions.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Advanced set + solutions</span>
+                  <span class="dl-file-meta">PDF · 8 pages · 4.2 MB</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <p class="dl-kicker">Homework 02</p>
+                <h3 class="dl-title">Frequent Patterns &amp; Association Rules</h3>
+              </div>
+              <span class="tag-chip tag-hw">Ch. 04</span>
+            </div>
+            <p class="dl-desc">
+              Apriori and its pruning property, support and confidence formulas,
+              plus market-basket rule mining on a real transaction log.
+            </p>
+            <ul class="dl-files">
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW02-Pattern-Mining.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Question set</span>
+                  <span class="dl-file-meta">PDF · 14 pages · 413 KB</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW02-Pattern-Mining-Advanced-Solutions.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Advanced set + solutions</span>
+                  <span class="dl-file-meta">PDF · 5 pages · 407 KB</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <p class="dl-kicker">Homework 03</p>
+                <h3 class="dl-title">Classification &amp; Model Evaluation</h3>
+              </div>
+              <span class="tag-chip tag-hw">Ch. 06</span>
+            </div>
+            <p class="dl-desc">
+              Diagnosing underfitting and overfitting from train / validation /
+              test accuracies, and why tuning on the validation set is not free.
+            </p>
+            <ul class="dl-files">
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW03-Classification.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Question set</span>
+                  <span class="dl-file-meta">PDF · 6 pages · 405 KB</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW03-Classification-Advanced-Solutions.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Advanced set + solutions</span>
+                  <span class="dl-file-meta">PDF · 6 pages · 581 KB</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <p class="dl-kicker">Homework 04</p>
+                <h3 class="dl-title">Dimensionality Reduction &amp; Clustering</h3>
+              </div>
+              <span class="tag-chip tag-hw">Ch. 08–09</span>
+            </div>
+            <p class="dl-desc">
+              PCA vs. NMF before clustering, semi-supervised clustering with
+              must-link / cannot-link constraints, and metric learning (MMC).
+            </p>
+            <ul class="dl-files">
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW04-Dimensionality-Reduction-and-Clustering.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Question set</span>
+                  <span class="dl-file-meta">PDF · 2 pages · 225 KB</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW04-Dimensionality-Reduction-and-Clustering-Advanced-Solutions.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Advanced set + solutions</span>
+                  <span class="dl-file-meta">PDF · 7 pages · 204 KB</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <p class="dl-kicker">Homework 05</p>
+                <h3 class="dl-title">Deep Learning: Autograd Engine</h3>
+              </div>
+              <span class="tag-chip tag-hw">Ch. 10</span>
+            </div>
+            <p class="dl-desc">
+              Build a scalar reverse-mode autodiff engine — computation graph,
+              local derivatives, backpropagation — then extend it toward a small
+              neural network.
+            </p>
+            <ul class="dl-files">
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW05-Deep-Learning-Autograd.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Question set</span>
+                  <span class="dl-file-meta">PDF · 8 pages · 384 KB</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dl-file"
+                  href="./materials/homework/HW05-Deep-Learning-Autograd-Advanced-Solutions.pdf"
+                  download
+                >
+                  <span class="dl-file-name">Advanced set + solutions</span>
+                  <span class="dl-file-meta">PDF · 8 pages · 676 KB</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <div class="dl-note">
+            <p class="font-medium text-ink dark:text-slate-200">
+              Submissions happen on Quera
+            </p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-1">
+              These PDFs are the assignment sheets. Hand in your work through the
+              Quera course page, and check deadlines on the Telegram channel.
+            </p>
+            <a
+              href="https://quera.org/course/add_to_course/course/28910/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="res-link font-medium inline-block mt-3"
+              >Open Quera course page <span class="ext-note">↗</span></a
+            >
+            <p class="text-xs text-muted dark:text-slate-500 mt-3">
+              All sheets are in Persian. Source files live in
+              <code>materials/homework/</code> in the course repository.
+            </p>
+          </div>
+        </div>
+
+        <!-- ---------- Projects ---------- -->
+        <div
+          id="panel-project"
+          class="mat-panel hidden"
+          role="tabpanel"
+          aria-label="Projects"
+        >
+          <div class="dl-empty">
+            <p class="dl-empty-title">Term project brief — coming soon</p>
+            <p class="dl-empty-text">
+              The project applies the full KDD pipeline to a real dataset: data
+              cleaning, pattern mining, modeling, and a written report. The brief
+              and the dataset list will be published here and on Quera.
+            </p>
+            <p class="text-xs text-muted dark:text-slate-500 mt-4">
+              Reserved folder: <code>materials/projects/</code>
+            </p>
+          </div>
+        </div>
+
+        <!-- ---------- Quizzes ---------- -->
+        <div
+          id="panel-quiz"
+          class="mat-panel hidden"
+          role="tabpanel"
+          aria-label="Quizzes"
+        >
+          <div class="dl-empty">
+            <p class="dl-empty-title">No quizzes published yet</p>
+            <p class="dl-empty-text">
+              Short in-class quizzes will appear here as the term goes on, each
+              with its chapter reference.
+            </p>
+            <p class="text-xs text-muted dark:text-slate-500 mt-4">
+              Reserved folder: <code>materials/quizzes/</code>
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- ============ RESOURCES ============ -->
@@ -1356,6 +1780,9 @@
           <ul class="space-y-2 text-sm">
             <li><a href="#syllabus" class="footer-link">Syllabus</a></li>
             <li><a href="#schedule" class="footer-link">Schedule</a></li>
+            <li>
+              <a href="#materials" class="footer-link">Assignments &amp; downloads</a>
+            </li>
             <li><a href="#resources" class="footer-link">Resources</a></li>
             <li>
               <a href="#staff" class="footer-link">Staff &amp; office hours</a>

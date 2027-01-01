@@ -591,3 +591,210 @@ html.dark .link-sub {
 .footer-link:hover {
   color: #F0B647;
 }
+
+/* ---------- Assignments & downloads ---------- */
+.tab-count {
+  font-size: 0.68rem;
+  font-weight: 500;
+  opacity: 0.65;
+  margin-left: 0.15rem;
+}
+
+.mat-panel {
+  animation: panel-in 0.22s ease both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mat-panel {
+    animation: none;
+  }
+}
+
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border-radius: 0.9rem;
+  border: 1px solid #E3E5E0;
+  background: #FFFFFF;
+  transition: border-color 0.15s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.dl-card:hover {
+  border-color: #E8A33D;
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(10, 16, 28, 0.04),
+    0 8px 24px -12px rgba(10, 16, 28, 0.1);
+}
+html.dark .dl-card {
+  background: #141D2E;
+  border-color: #28324A;
+}
+html.dark .dl-card:hover {
+  border-color: #F0B647;
+}
+
+.dl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.dl-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9C6B1F;
+}
+html.dark .dl-kicker {
+  color: #F0B647;
+}
+.dl-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: #16202C;
+  margin-top: 0.2rem;
+}
+html.dark .dl-title {
+  color: #F5F6F3;
+}
+.dl-desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #5B6675;
+  margin-top: 0.6rem;
+}
+html.dark .dl-desc {
+  color: #A9B2C3;
+}
+
+.dl-files {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.95rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #E3E5E0;
+}
+html.dark .dl-files {
+  border-top-color: #28324A;
+}
+
+.dl-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+  border: 1px solid #E3E5E0;
+  background: #F7F8F5;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.dl-file::before {
+  content: "↓";
+  font-size: 0.85rem;
+  line-height: 1;
+  color: #1E8B78;
+  font-weight: 700;
+}
+.dl-file:hover {
+  border-color: #43C6B0;
+  background: rgba(67, 198, 176, 0.08);
+}
+html.dark .dl-file {
+  background: #0D1420;
+  border-color: #28324A;
+}
+html.dark .dl-file:hover {
+  border-color: #7FDCCE;
+  background: rgba(67, 198, 176, 0.1);
+}
+html.dark .dl-file::before {
+  color: #7FDCCE;
+}
+.dl-file-name {
+  flex: 1;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #16202C;
+}
+html.dark .dl-file-name {
+  color: #E7EAF0;
+}
+.dl-file-meta {
+  font-size: 0.72rem;
+  color: #5B6675;
+  white-space: nowrap;
+}
+html.dark .dl-file-meta {
+  color: #8B95A8;
+}
+
+.dl-note {
+  border: 1px dashed #E3E5E0;
+  border-radius: 0.9rem;
+  padding: 1.1rem 1.2rem;
+  background: rgba(232, 163, 61, 0.04);
+}
+html.dark .dl-note {
+  border-color: #28324A;
+  background: rgba(240, 182, 71, 0.05);
+}
+html.dark .dl-note .text-ink {
+  color: #F0F2F5;
+}
+
+.dl-empty {
+  border: 1px dashed #E3E5E0;
+  border-radius: 0.9rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: #FFFFFF;
+}
+html.dark .dl-empty {
+  border-color: #28324A;
+  background: #141D2E;
+}
+.dl-empty-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #16202C;
+}
+html.dark .dl-empty-title {
+  color: #F5F6F3;
+}
+.dl-empty-text {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #5B6675;
+  max-width: 58ch;
+  margin: 0.55rem auto 0;
+}
+html.dark .dl-empty-text {
+  color: #A9B2C3;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.3rem;
+  background: rgba(91, 102, 117, 0.1);
+}
+html.dark code {
+  background: rgba(169, 178, 195, 0.12);
+}
